@@ -1,4 +1,4 @@
-import { FlatList, Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Dimensions, FlatList, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const filmesEmAlta = [
@@ -70,11 +70,32 @@ const filmes = [
   }
 ]
 
+const bannerData = [
+  {
+    id: "1",
+    image: "https://m.media-amazon.com/images/S/pv-target-images/ae3ce4e04beae38473fa51fd111a778760943d48032d72587e3477c29442bb01._SX1080_FMpng_.png",
+    title: "Coraline"
+  },
+  {
+    id: "2",
+    image: "https://ogimg.infoglobo.com.br/in/24076153-754-a08/FT1086A/sonic-nova-aparencia.png",
+    title: "Sonic: O Filme"
+  },
+  {
+    id: "3",
+    image: "https://images-3.rakuten.tv/storage/snapshot/shot/258c02ba-034d-413e-8ddd-ae7a49524925-snapshot-1590665238-width936-quality90.jpeg",
+    title: "Harry Potter e as Relíquias da Morte: Parte 1"
+  }
+]
+
+// Pega o tamanho máximo da tela do dispositivo
+const {width} = Dimensions.get("window")
+
 export default function Index() {
   return (
 
     <SafeAreaView style={style.container}>
-      <ScrollView>
+      <ScrollView showsHorizontalScrollIndicator={false}>
 
         <View>
           <View style={style.senaiFlix}>
@@ -82,6 +103,29 @@ export default function Index() {
             <Text style={style.mainTitle2}>FLIX</Text>
           </View>
           <Text style={style.welcomeText}>Bem vindo ao seu catálogo de filmes e séries.</Text>
+        </View>
+
+        <View style={style.section}>
+          <FlatList
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            data={bannerData}
+            renderItem={(({ item }) => (
+              <View style={style.bannerContainer}>
+                <View style={style.bannerItem}>
+                  <Image style={style.bannerImage} source={{ uri: item.image }}></Image>
+                  <Text style={style.bannerTitle}>{item.title}</Text>
+
+                  <TouchableOpacity style={style.bannerButton}>
+                    <Text style={style.bannerButtonText}>Assista Agora</Text>
+                  </TouchableOpacity>
+
+                </View>
+              </View>
+            ))}
+
+          />
+
         </View>
 
         <View style={style.section}>
@@ -203,5 +247,42 @@ const style = StyleSheet.create({
   },
   section: {
     marginBottom: 30
+  },
+  bannerImage: {
+    width: "100%",
+    height: 200,
+    resizeMode: "cover",
+    borderRadius: 8,
+  },
+  bannerTitle: {
+    color: "#fff",
+    fontSize: 20,
+    fontWeight: "bold",
+    position: "absolute",
+    bottom: 50,
+    padding: 10
+  },
+  bannerItem: {
+    flex: 1,
+    height: 200,
+    paddingHorizontal: 5,
+    position: "relative"
+  },
+  bannerContainer: {
+    width: width - 30
+  },
+  bannerButton: {
+    backgroundColor: "#C70000",
+    borderRadius: 5,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    position: "absolute",
+    bottom: 10,
+    left: 15
+  },
+  bannerButtonText: {
+    color: "#fff",
+    fontSize: 12,
+    fontWeight: "bold"
   }
 })
